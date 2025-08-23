@@ -1,13 +1,9 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'build_card.dart';
 import 'gender_card.dart';
 
-const double bottomContainerHeight = 80;
-const Color buildCardColor = Color(0xff242537);
-const Color activeColor = Color(0xFF1D1E33);
-const Color inactiveColor = Color(0xFF101123);
+enum Gender { male, female }
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,22 +13,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  Color maleButtonColor = inactiveColor;
-  Color femaleButtonColor = inactiveColor;
 
-  // 1 = male , 2 = female
-  void activeButtonColor(int gender) {
-    if (gender == 1) {
-      maleButtonColor = activeColor;
-      femaleButtonColor = inactiveColor;
-    } else {
-      maleButtonColor = inactiveColor;
-      femaleButtonColor = activeColor;
-    }
-    setState(() {
-
-    });
-  }
+  Gender? gender;
 
   @override
   Widget build(BuildContext context) {
@@ -44,30 +26,32 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      activeButtonColor(1);
+                  child: BuildCard(
+                    onTap:() {
+                      setState(() {
+                        gender = Gender.male;
+                      });
                     },
-                    child: BuildCard(
-                      color: maleButtonColor,
-                      cardChild: GenderCard(
-                        genderIcon: FontAwesomeIcons.mars,
-                        text: 'MALE',
-                      ),
+                    color: gender == Gender.male ? activeColor : inactiveColor,
+                    cardChild: GenderCard(
+                      genderIcon: FontAwesomeIcons.mars,
+                      text: 'MALE',
                     ),
                   ),
                 ),
                 Expanded(
-                  child: GestureDetector(
+                  child: BuildCard(
                     onTap: () {
-                      activeButtonColor(2);
+                      setState(() {
+                        gender = Gender.female;
+                      });
                     },
-                    child: BuildCard(
-                      color: femaleButtonColor,
-                      cardChild: GenderCard(
-                        genderIcon: FontAwesomeIcons.venus,
-                        text: 'FEMALE',
-                      ),
+                    color: gender == Gender.female
+                        ? activeColor
+                        : inactiveColor,
+                    cardChild: GenderCard(
+                      genderIcon: FontAwesomeIcons.venus,
+                      text: 'FEMALE',
                     ),
                   ),
                 ),
@@ -82,23 +66,28 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(
                     'HEIGHT',
-                    style: TextStyle(
-                        color: Color(0xFF8D8F98),
-                        fontSize: 18
-                    ),
+                    style: TextStyle(color: Color(0xFF8D8F98), fontSize: 18),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                    Text('150',style: TextStyle(fontSize: 50,fontWeight: FontWeight.bold),),
-                    Text('cm',
-                      style: TextStyle(
+                      Text(
+                        '150',
+                        style: TextStyle(
+                          fontSize: 50,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'cm',
+                        style: TextStyle(
                           fontSize: 15,
                           color: Color(0xFF8D8F98),
                           fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    )
-                  ],)
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -106,10 +95,8 @@ class _HomeScreenState extends State<HomeScreen> {
           Expanded(
             child: Row(
               children: [
-                Expanded(
-                    child: BuildCard(color: buildCardColor),),
-                Expanded(
-                    child: BuildCard(color: buildCardColor),),
+                Expanded(child: BuildCard(color: buildCardColor)),
+                Expanded(child: BuildCard(color: buildCardColor)),
               ],
             ),
           ),
