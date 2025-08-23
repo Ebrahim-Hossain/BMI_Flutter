@@ -2,6 +2,7 @@ import 'package:bmi_calculator/result_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'build_card.dart';
+import 'button_calculate.dart';
 import 'constants.dart';
 import 'custom_button.dart';
 import 'gender_card.dart';
@@ -24,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Center(child: Text('BMI Calculator'))),
+      appBar: AppBar(title: Center(child: Text('BMI CALCULATOR'))),
       body: Column(
         children: [
           Expanded(
@@ -177,27 +178,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => ResultScreen()),
-              );
-            },
-            child: Container(
-              height: kBottomContainerHeight,
-              margin: EdgeInsetsGeometry.directional(top: 10),
-              padding: EdgeInsetsGeometry.directional(bottom: 15),
-              color: Color(0xFFEB1555),
-              width: double.infinity,
-              child: Center(
-                child: Text(
-                  'CALCULATE',
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
-                ),
-              ),
-            ),
-          ),
+          ButtonCalculate(onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => ResultScreen()),
+            );
+          },),
         ],
       ),
     );
