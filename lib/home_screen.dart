@@ -21,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Gender? gender;
   int height = 160;
   int weight = 60;
+  int age = 19;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +126,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 setState(() {
                                   weight--;
                                 });
-
                               },
                             ),
                             CustomButton(
@@ -134,7 +134,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 setState(() {
                                   weight++;
                                 });
-
                               },
                             ),
                           ],
@@ -144,7 +143,38 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: kBuildCardColor,
                   ),
                 ),
-                Expanded(child: BuildCard(color: kBuildCardColor)),
+                Expanded(child: BuildCard(
+                  cardChild: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Age', style: kStyledText),
+                      Text('$age', style: kStyledTextNum),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomButton(
+                            icon: FontAwesomeIcons.minus,
+                            weightChanges: () {
+                              setState(() {
+                                age--;
+                              });
+                            },
+                          ),
+                          CustomButton(
+                            icon: FontAwesomeIcons.plus,
+                            weightChanges: (){
+                              setState(() {
+                                age++;
+                              });
+                            },
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                    color: kBuildCardColor
+                ),
+                ),
               ],
             ),
           ),
