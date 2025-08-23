@@ -4,7 +4,11 @@ import 'package:bmi_calculator/constants.dart';
 import 'package:flutter/material.dart';
 
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key});
+  const ResultScreen({super.key, required this.bmiResult, required this.bmiText, required this.bmiFeedBack});
+
+  final String bmiResult;
+  final String bmiText;
+  final String bmiFeedBack;
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +35,17 @@ class ResultScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
               Text(
-                  'OVERWEIGHT',
+                  bmiText,
                 style: TextStyle(fontWeight: FontWeight.w700,fontSize: 35,color: Colors.green,),
               ),
               Text(
-                '28.4',
+                bmiResult,
                 style: kResultScore,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
-                  'You have a higher than normal body weight. Try to exercise more.',
+                  bmiFeedBack,
                   textAlign: TextAlign.center,
                   style: kResultText,
                 ),

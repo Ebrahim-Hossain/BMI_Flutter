@@ -1,3 +1,4 @@
+import 'package:bmi_calculator/components/bmi_calculator.dart';
 import 'package:bmi_calculator/screens/result_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -179,9 +180,15 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           ButtonCalculate(onTap: () {
+            BmiCalculator cal = BmiCalculator(height: height, weight: weight);
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => ResultScreen()),
+              MaterialPageRoute(builder: (context) => ResultScreen(
+                bmiResult: cal.getBmiResult(),
+                bmiText: cal.getBmiText(),
+                bmiFeedBack: cal.getFeedBack(),
+              ),
+              ),
             );
           },
             label: "CALCULATE",
