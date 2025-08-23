@@ -1,3 +1,4 @@
+import 'package:bmi_calculator/result_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'build_card.dart';
@@ -6,9 +7,6 @@ import 'custom_button.dart';
 import 'gender_card.dart';
 
 enum Gender { male, female }
-
-
-
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -130,64 +128,78 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             CustomButton(
                               icon: FontAwesomeIcons.plus,
-                              weightChanges: (){
+                              weightChanges: () {
                                 setState(() {
                                   weight++;
                                 });
                               },
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                     color: kBuildCardColor,
                   ),
                 ),
-                Expanded(child: BuildCard(
-                  cardChild: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Age', style: kStyledText),
-                      Text('$age', style: kStyledTextNum),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomButton(
-                            icon: FontAwesomeIcons.minus,
-                            weightChanges: () {
-                              setState(() {
-                                age--;
-                              });
-                            },
-                          ),
-                          CustomButton(
-                            icon: FontAwesomeIcons.plus,
-                            weightChanges: (){
-                              setState(() {
-                                age++;
-                              });
-                            },
-                          ),
-                        ],
-                      )
-                    ],
+                Expanded(
+                  child: BuildCard(
+                    cardChild: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Age', style: kStyledText),
+                        Text('$age', style: kStyledTextNum),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomButton(
+                              icon: FontAwesomeIcons.minus,
+                              weightChanges: () {
+                                setState(() {
+                                  age--;
+                                });
+                              },
+                            ),
+                            CustomButton(
+                              icon: FontAwesomeIcons.plus,
+                              weightChanges: () {
+                                setState(() {
+                                  age++;
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    color: kBuildCardColor,
                   ),
-                    color: kBuildCardColor
-                ),
                 ),
               ],
             ),
           ),
-          Container(
-            height: kBottomContainerHeight,
-            margin: EdgeInsetsGeometry.directional(top: 10),
-            color: Color(0xFFEB1555),
-            width: double.infinity,
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => ResultScreen()),
+              );
+            },
+            child: Container(
+              height: kBottomContainerHeight,
+              margin: EdgeInsetsGeometry.directional(top: 10),
+              padding: EdgeInsetsGeometry.directional(bottom: 15),
+              color: Color(0xFFEB1555),
+              width: double.infinity,
+              child: Center(
+                child: Text(
+                  'CALCULATE',
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
+                ),
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 }
-
-
