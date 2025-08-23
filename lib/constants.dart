@@ -26,6 +26,6 @@ const TextStyle kStyledTextNum = TextStyle(
 );
 
 const TextStyle kLargeButtonStyled = TextStyle(
-  fontSize: 40,
+  fontSize: 30,
   fontWeight: FontWeight.w900,
 );

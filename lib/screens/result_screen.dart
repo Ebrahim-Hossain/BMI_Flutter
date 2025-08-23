@@ -1,5 +1,5 @@
-import 'package:bmi_calculator/build_card.dart';
-import 'package:bmi_calculator/button_calculate.dart';
+import 'package:bmi_calculator/components/build_card.dart';
+import 'package:bmi_calculator/components/button_calculate.dart';
 import 'package:bmi_calculator/constants.dart';
 import 'package:flutter/material.dart';
 
@@ -52,7 +52,9 @@ class ResultScreen extends StatelessWidget {
         ),
         ButtonCalculate(onTap: () {
           Navigator.pop(context);
-        })
+        },
+          label: "RECALCULATE",
+        )
       ],
       )
     );

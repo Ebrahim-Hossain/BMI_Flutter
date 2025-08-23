@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'constants.dart';
+import '../constants.dart';
 
 class ButtonCalculate extends StatelessWidget {
-  const ButtonCalculate({super.key, required this.onTap});
+  const ButtonCalculate({super.key, required this.onTap, required this.label});
 
   final VoidCallback onTap;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class ButtonCalculate extends StatelessWidget {
         padding: EdgeInsetsGeometry.directional(bottom: 15),
         color: Color(0xFFEB1555),
         width: double.infinity,
-        child: Center(child: Text('CALCULATE', style: kLargeButtonStyled)),
+        child: Center(child: Text(label, style: kLargeButtonStyled)),
       ),
     );
   }

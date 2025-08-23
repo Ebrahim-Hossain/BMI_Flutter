@@ -1,11 +1,11 @@
-import 'package:bmi_calculator/result_screen.dart';
+import 'package:bmi_calculator/screens/result_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'build_card.dart';
-import 'button_calculate.dart';
-import 'constants.dart';
-import 'custom_button.dart';
-import 'gender_card.dart';
+import '../components/build_card.dart';
+import '../components/button_calculate.dart';
+import '../constants.dart';
+import '../components/custom_button.dart';
+import '../components/gender_card.dart';
 
 enum Gender { male, female }
 
@@ -183,7 +183,9 @@ class _HomeScreenState extends State<HomeScreen> {
               context,
               MaterialPageRoute(builder: (context) => ResultScreen()),
             );
-          },),
+          },
+            label: "CALCULATE",
+          ),
         ],
       ),
     );
